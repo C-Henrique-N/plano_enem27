@@ -1,0 +1,12 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Django project with a single public page and no server-side data, so the build
+# renders "/" to a static file and publishes it next to the static assets.
+# The command installs requirements.txt itself because not every Netlify build
+# (a CLI deploy, for example) installs Python dependencies beforehand.
+[build]
+  command = '''python -m pip install -r requirements.txt && rm -rf dist && mkdir dist && cp -r static dist/static && python manage.py shell -v 0 -c "from django.test import Client; r = Client(SERVER_NAME='localhost').get('/'); assert r.status_code == 200, r.status_code; open('dist/index.html', 'wb').write(r.content)"'''
+  publish = "dist"
+
+[build.environment]
+  PYTHON_VERSION = "3.14"
