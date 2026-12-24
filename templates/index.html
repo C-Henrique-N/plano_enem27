@@ -1,0 +1,490 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090707">
+  <title>Central de Estudos — ENEM 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/mobile.css' %}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="Central de Estudos">
+      <span class="brand-mark">C<span>+</span></span>
+      <span><strong>STUDY<span>CORE</span></strong><small>ENEM 2027 WORKSPACE</small></span>
+    </a>
+    <div class="nav-group">
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="side-nav">
+        <button class="nav-link active" data-view="dashboard"><span class="nav-ico">▦</span>Visão geral</button>
+        <button class="nav-link" data-view="schedule"><span class="nav-ico">▤</span>Cronograma</button>
+        <button class="nav-link" data-view="records"><span class="nav-ico">＋</span>Registros</button>
+        <button class="nav-link" data-view="performance"><span class="nav-ico">▥</span>Desempenho</button>
+      </nav>
+      <div class="nav-caption nav-caption-spaced">PESSOAL</div>
+      <nav class="side-nav">
+        <button class="nav-link" data-view="profile"><span class="nav-ico">◉</span>Meu perfil</button>
+        <button class="nav-link" data-view="settings"><span class="nav-ico">⚙</span>Configurações</button>
+      </nav>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="mini-profile">
+        <div class="avatar" id="sideAvatar">CH</div>
+        <div><strong id="sideName">Cauã Henrique</strong><small>Estudante</small></div>
+        <button class="dots" data-view="profile" aria-label="Abrir perfil">···</button>
+      </div>
+      <div class="sidebar-progress">
+        <div class="progress-label"><span>Preparação</span><b id="sideProgress">0%</b></div>
+        <div class="progress-track"><i id="sideProgressBar"></i></div>
+      </div>
+      <div class="save-state"><i></i> Dados salvos neste dispositivo</div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div class="mobile-brand"><span class="brand-mark">C<span>+</span></span><b>STUDYCORE</b></div>
+      <div class="page-heading">
+        <div class="eyebrow">CENTRAL DE PREPARAÇÃO <span>/</span> 2027</div>
+        <h1 id="pageTitle">Visão geral</h1>
+      </div>
+      <div class="topbar-actions">
+        <span class="today-pill" id="todayLabel"></span>
+        <button class="icon-button" id="quickAdd" title="Novo registro">＋</button>
+        <div class="avatar top-avatar" id="topAvatar">CH</div>
+      </div>
+    </header>
+
+    <!-- ABA 1: VISÃO GERAL -->
+    <section class="view active" id="dashboard">
+      <div class="welcome-banner profile-banner" id="profileBanner">
+        <div class="banner-profile-info">
+          <div class="banner-avatar" id="bannerAvatar">CH</div>
+          <div class="banner-user-data">
+            <strong id="bannerUserName">Cauã Henrique</strong>
+            <span id="bannerUserGoal">Estudante · ENEM 2027</span>
+          </div>
+        </div>
+        <label class="cover-upload">
+          <span>＋ Alterar capa</span>
+          <input type="file" id="coverUpload" accept="image/*" hidden>
+        </label>
+        <div class="welcome-copy">
+          <div class="eyebrow red-eyebrow">✦ PLANEJAMENTO ACADÊMICO</div>
+          <h2>Sua jornada começa<br>com <em>método.</em></h2>
+          <p>Organize sua rotina, acompanhe seus resultados e avance um dia de cada vez.</p>
+          <div class="welcome-tags">
+            <span id="bannerInstitution">Fatec · Cibersegurança</span>
+            <span>ENEM 2027</span>
+            <span>Preparação em andamento</span>
+          </div>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-label">CONTAGEM PARA O ENEM 2027</span>
+          <strong id="countdownDays">—</strong>
+          <span>dias restantes</span>
+          <div class="countdown-date">Data prevista: <b id="examDateLabel">Novembro de 2027</b></div>
+        </div>
+        <div class="banner-orb orb-one"></div>
+        <div class="banner-orb orb-two"></div>
+      </div>
+
+      <div class="section-title-row">
+        <div><div class="eyebrow">RESUMO DA PREPARAÇÃO</div><h2>Seu painel</h2></div>
+        <button class="text-button" data-view="performance">Ver desempenho <span>↗</span></button>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-top"><span>Horas estudadas</span><span class="stat-icon red-icon">◷</span></div>
+          <strong id="totalHours">0h</strong><small id="weekHours">0h nesta semana</small>
+          <div class="stat-bottom"><span class="tiny-bar red-bar"></span><span>Tempo de dedicação</span></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Questões resolvidas</span><span class="stat-icon blue-icon">▤</span></div>
+          <strong id="totalQuestions">0</strong><small>Acumulado registrado</small>
+          <div class="stat-bottom"><span class="tiny-bar blue-bar"></span><span>Prática e fixação</span></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Simulados realizados</span><span class="stat-icon cyan-icon">◎</span></div>
+          <strong id="totalMocks">0 <small>/ 22</small></strong><small>Meta de preparação</small>
+          <div class="stat-bottom"><span class="tiny-bar cyan-bar"></span><span id="mockProgressText">0% da meta</span></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Redações realizadas</span><span class="stat-icon violet-icon">✎</span></div>
+          <strong id="totalEssays">0 <small>/ 22</small></strong><small>Produção e correção</small>
+          <div class="stat-bottom"><span class="tiny-bar violet-bar"></span><span id="essayProgressText">0% da meta</span></div>
+        </article>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="panel progress-panel">
+          <div class="panel-heading">
+            <div><div class="eyebrow">VISÃO GERAL</div><h3>Progresso da preparação</h3></div>
+            <span class="live-chip"><i></i> Em andamento</span>
+          </div>
+          <div class="overall-progress">
+            <div class="ring-wrap">
+              <svg viewBox="0 0 140 140" class="progress-ring">
+                <circle cx="70" cy="70" r="58" class="ring-bg"/>
+                <circle cx="70" cy="70" r="58" class="ring-value" id="overallRing"/>
+              </svg>
+              <div class="ring-center"><strong id="overallPercent">0%</strong><small>concluído</small></div>
+            </div>
+            <div class="progress-details">
+              <strong id="progressHeadline">Toda jornada começa pelo primeiro passo.</strong>
+              <p>O progresso considera suas tarefas concluídas em relação ao cronograma planejado.</p>
+              <div class="progress-track large-track"><i id="overallBar"></i></div>
+              <div class="progress-meta"><span>Tarefas concluídas</span><b id="taskFraction">0 / 0</b></div>
+            </div>
+          </div>
+          <div class="panel-divider"></div>
+          <div class="quick-metrics">
+            <div><span class="metric-dot red-dot"></span><b id="doneTasks">0</b><small>Concluídas</small></div>
+            <div><span class="metric-dot gray-dot"></span><b id="pendingTasks">0</b><small>Pendentes</small></div>
+            <div><span class="metric-dot blue-dot"></span><b id="notDoneTasks">0</b><small>Não realizadas</small></div>
+          </div>
+        </article>
+
+        <article class="panel focus-panel">
+          <div class="panel-heading">
+            <div><div class="eyebrow">ROTINA ATUAL</div><h3>Seu próximo passo</h3></div>
+            <span class="week-badge" id="currentWeekBadge">SEMANA 1</span>
+          </div>
+          <div class="focus-subtitle" id="focusDate">Ciclo de estudos</div>
+          <div class="focus-task">
+            <div class="focus-day" id="focusDay">SEG</div>
+            <div class="focus-info"><strong id="focusSubject">Matemática</strong><small id="focusDescription">Estudo principal do dia</small></div>
+            <span class="focus-status" id="focusStatus">Pendente</span>
+          </div>
+          <div class="focus-task">
+            <div class="focus-day">DOM</div>
+            <div class="focus-info"><strong id="nextEvaluation">Simulado de Exatas</strong><small>Próxima avaliação do ciclo</small></div>
+            <span class="calendar-symbol">▣</span>
+          </div>
+          <button class="panel-action" data-view="schedule">Abrir cronograma <span>→</span></button>
+        </article>
+      </div>
+
+      <div class="section-title-row compact-title">
+        <div><div class="eyebrow">PRÓXIMAS ETAPAS</div><h2>Objetivos de ingresso</h2><p class="section-description">Duas rotas possíveis. Acompanhe cada processo no momento certo.</p></div>
+      </div>
+      <div class="admissions-grid">
+        <article class="admission-card" id="fatecCard">
+          <div class="admission-top"><span class="priority">PRIORIDADE 01</span><span class="lock-badge" id="fatecLock">▣ BLOQUEADO</span></div>
+          <div class="school-logo fatec-logo">F<span>.</span></div><h3>Fatec</h3><div class="course-name">Cibersegurança</div>
+          <p>Primeira prioridade: buscar uma vaga em Cibersegurança na Fatec.</p>
+          <div class="admission-date"><span>Janela de avaliação</span><b id="fatecDateLabel">Maio / Junho 2027</b></div>
+          <div class="admission-actions" id="fatecActions">
+            <button class="button-primary" data-admission="fatec" data-result="approved">✓ Passei!</button>
+            <button class="button-quiet" data-admission="fatec" data-result="not-approved">Não passei</button>
+          </div>
+          <div class="admission-feedback" id="fatecFeedback"></div>
+        </article>
+        <article class="admission-card" id="fiapCard">
+          <div class="admission-top"><span class="priority">PRIORIDADE 02</span><span class="lock-badge" id="fiapLock">▣ BLOQUEADO</span></div>
+          <div class="school-logo fiap-logo">FIAP<span>.</span></div><h3>FIAP</h3><div class="course-name">Faculdade de tecnologia</div>
+          <p>Segunda prioridade: continuar avançando e tentar conquistar uma vaga na FIAP.</p>
+          <div class="admission-date"><span>Janela de avaliação</span><b id="fiapDateLabel">Final de 2027</b></div>
+          <div class="admission-actions" id="fiapActions">
+            <button class="button-primary" data-admission="fiap" data-result="approved">✓ Passei!</button>
+            <button class="button-quiet" data-admission="fiap" data-result="not-approved">Não passei</button>
+          </div>
+          <div class="admission-feedback" id="fiapFeedback"></div>
+        </article>
+      </div>
+      <p class="muted-note">Os cadeados são cinza enquanto cada etapa estiver bloqueada. As datas são marcos editáveis do seu planejamento, não datas oficiais de prova ou matrícula.</p>
+    </section>
+
+    <!-- ABA 2: CRONOGRAMA -->
+    <section class="view" id="schedule">
+      <div class="view-intro">
+        <div><div class="eyebrow">ORGANIZAÇÃO SEMANAL</div><h2>Seu cronograma</h2><p>Um ciclo de quatro semanas que alterna Exatas e Natureza com Humanas e Linguagens.</p></div>
+        <button class="button-primary" id="resetCycle">↻ Ir para semana atual</button>
+      </div>
+      <div class="cycle-toolbar panel">
+        <div><div class="eyebrow">CICLO DE ESTUDOS</div><h3 id="scheduleWeekTitle">Semana 1 — Exatas e Natureza</h3><p id="scheduleWeekDesc">Foco e consolidação dos conteúdos.</p></div>
+        <div class="week-switch"><button id="prevWeek" aria-label="Semana anterior">‹</button><span id="weekNumber">01 / 04</span><button id="nextWeek" aria-label="Próxima semana">›</button></div>
+      </div>
+      <div class="week-tabs" id="weekTabs">
+        <button class="selected" data-week="1">01 <span>Exatas</span></button>
+        <button data-week="2">02 <span>Humanas</span></button>
+        <button data-week="3">03 <span>Exatas</span></button>
+        <button data-week="4">04 <span>Humanas</span></button>
+      </div>
+      <div class="schedule-layout">
+        <div class="schedule-list" id="scheduleList"></div>
+        <aside class="panel schedule-side">
+          <div class="eyebrow">RESUMO DO CICLO</div><h3>Ritmo de estudos</h3>
+          <div class="schedule-side-stat"><strong>4</strong><span>semanas por ciclo</span></div>
+          <div class="schedule-side-stat"><strong>2</strong><span>simulados por mês</span></div>
+          <div class="schedule-side-stat"><strong>2</strong><span>redações por mês</span></div>
+          <div class="schedule-side-stat"><strong>2</strong><span>dias de revisão por semana</span></div>
+          <div class="chemistry-note"><span>＋</span><div><b>Espaço para Química</b><p>Química também faz parte do ENEM. A área ficará reservada para adicionar essa matéria posteriormente.</p></div></div>
+        </aside>
+      </div>
+      <div class="panel weekly-close">
+        <div><div class="eyebrow">FECHAMENTO SEMANAL</div><h3>Feche sua semana</h3><p>Confirme os resultados e registre seu desempenho para alimentar os gráficos.</p></div>
+        <button class="button-primary" id="openWeekly">Registrar fechamento <span>→</span></button>
+      </div>
+    </section>
+
+    <!-- ABA 3: REGISTROS -->
+    <section class="view" id="records">
+      <div class="view-intro">
+        <div><div class="eyebrow">ACOMPANHAMENTO INDIVIDUAL</div><h2>Registros de estudo</h2><p>Registre o que você fez. Seus indicadores serão atualizados automaticamente.</p></div>
+        <button class="button-primary" id="newRecord">＋ Novo registro</button>
+      </div>
+      <div class="stats-grid record-stats">
+        <article class="stat-card"><div class="stat-top"><span>Horas registradas</span><span class="stat-icon red-icon">◷</span></div><strong id="recordHours">0h</strong><small>Total acumulado</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Aulas assistidas</span><span class="stat-icon blue-icon">▷</span></div><strong id="recordLessons">0</strong><small>Conteúdos acompanhados</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Flashcards</span><span class="stat-icon cyan-icon">▣</span></div><strong id="recordCards">0</strong><small>Revisões de memória</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Revisões</span><span class="stat-icon violet-icon">↻</span></div><strong id="recordReviews">0</strong><small>Blocos concluídos</small></article>
+      </div>
+      <div class="panel">
+        <div class="panel-heading"><div><div class="eyebrow">HISTÓRICO</div><h3>Atividades recentes</h3></div><span class="record-count" id="recordCount">0 registros</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Atividade</th><th>Categoria</th><th>Data</th><th>Quantidade</th><th></th></tr></thead><tbody id="recordsTable"><tr><td colspan="5" class="empty-state">Nenhum registro por enquanto. Adicione sua primeira atividade.</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ABA 4: DESEMPENHO -->
+    <section class="view" id="performance">
+      <div class="view-intro">
+        <div><div class="eyebrow">DADOS E EVOLUÇÃO</div><h2>Painel de desempenho</h2><p>Visualize sua consistência, compare períodos e identifique pontos que merecem atenção.</p></div>
+        <select id="performanceRange" class="select-control"><option value="week">Últimas 4 semanas</option><option value="month">Últimos 6 meses</option></select>
+      </div>
+      <div class="performance-grid">
+        <article class="panel chart-panel wide-chart"><div class="panel-heading"><div><div class="eyebrow">CONSISTÊNCIA</div><h3>Horas estudadas</h3></div><span class="chart-unit">HORAS</span></div><div class="chart-area" id="hoursChart"></div></article>
+        <article class="panel chart-panel"><div class="panel-heading"><div><div class="eyebrow">PRODUTIVIDADE</div><h3>Questões resolvidas</h3></div></div><div class="big-chart-number" id="questionsBig">0</div><div class="chart-area small-chart" id="questionsChart"></div></article>
+        <article class="panel chart-panel"><div class="panel-heading"><div><div class="eyebrow">AVALIAÇÕES</div><h3>Simulados</h3></div></div><div class="score-summary"><strong id="averageMock">—</strong><span>Média de acertos</span></div><div class="chart-area small-chart" id="mockChart"></div></article>
+        <article class="panel chart-panel"><div class="panel-heading"><div><div class="eyebrow">PRODUÇÃO TEXTUAL</div><h3>Evolução das redações</h3></div></div><div class="score-summary"><strong id="averageEssay">—</strong><span>Média das notas</span></div><div class="chart-area small-chart" id="essayChart"></div></article>
+        <article class="panel chart-panel"><div class="panel-heading"><div><div class="eyebrow">EXECUÇÃO</div><h3>Tarefas do cronograma</h3></div></div><div class="completion-wrap"><div class="completion-ring" id="completionRing"><strong id="completionPercent">0%</strong></div><div><b id="completionLabel">0 de 0 tarefas</b><small>concluídas no cronograma</small></div></div></article>
+      </div>
+      <div class="panel history-panel">
+        <div class="panel-heading"><div><div class="eyebrow">HISTÓRICO</div><h3>Resultados registrados</h3></div><button class="text-button" data-view="records">Ver registros ↗</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Data</th><th>Resultado</th><th>Observação</th></tr></thead><tbody id="resultsTable"><tr><td colspan="4" class="empty-state">Seus resultados aparecerão aqui.</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ABA 5: PERFIL PERSONALIZÁVEL -->
+    <section class="view" id="profile">
+    <div class="pf-stage" id="profileShowcaseBanner">
+      <div class="pf-cover-actions">
+        <label class="pf-cover-btn">
+          <span>🖼 Editar Banner</span>
+          <input type="file" id="profileCoverUpload" accept="image/*" hidden>
+        </label>
+      </div>
+
+      <div class="pf-layout">
+        <!-- COLUNA ESQUERDA: ESTATÍSTICAS, CONQUISTAS E GRÁFICO -->
+        <div class="pf-main">
+          <article class="pf-block">
+            <div class="pf-head">
+              <h3><span class="pf-ico">📊</span> Suas Estatísticas</h3>
+              <button type="button" class="pf-link" data-view="performance">Ver mais →</button>
+            </div>
+            <div class="pf-stats">
+              <div class="pf-stat pf-stat--days">
+                <span class="pf-stat-ico">📅</span>
+                <b id="profileHours">0h</b>
+                <small>Horas Estudadas</small>
+              </div>
+              <div class="pf-stat pf-stat--studied">
+                <span class="pf-stat-ico">✓</span>
+                <b id="profileQuestions">0</b>
+                <small>Questões</small>
+              </div>
+              <div class="pf-stat pf-stat--streak">
+                <span class="pf-stat-ico">🔥</span>
+                <b id="profileMocks">0</b>
+                <small>Simulados</small>
+              </div>
+              <div class="pf-stat pf-stat--tasks">
+                <span class="pf-stat-ico">🏆</span>
+                <b id="profileDoneTasks">0</b>
+                <small>Tarefas Feitas</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="pf-block">
+            <div class="pf-head">
+              <h3><span class="pf-ico">🏆</span> Conquistas</h3>
+              <button type="button" class="pf-link" id="openAchievementsModal">Ver todas →</button>
+            </div>
+            <div class="pf-achievements" id="achievementsGrid"></div>
+          </article>
+
+          <article class="pf-block">
+            <div class="pf-head">
+              <h3><span class="pf-ico">📈</span> Seu Progresso</h3>
+              <span class="pf-chip">Últimos 30 dias</span>
+            </div>
+            <div class="pf-chart-wrap">
+              <canvas id="profileProgressChart" height="190"></canvas>
+            </div>
+          </article>
+        </div>
+
+        <!-- COLUNA DIREITA: IDENTIDADE + INFORMAÇÕES + SOBRE VOCÊ -->
+        <aside class="pf-side">
+          <article class="pf-block pf-identity-card">
+            <div class="pf-user-hero">
+              <div class="pf-avatar-box">
+                <div class="profile-avatar pf-avatar" id="profileAvatar">CH</div>
+                <label class="pf-avatar-edit" title="Trocar foto">
+                  ✓<input type="file" id="avatarUpload" accept="image/*" hidden>
+                </label>
+              </div>
+              <div class="pf-user-meta">
+                <div class="pf-name-line">
+                  <h2 id="profileDisplayName">Cauã Henrique</h2>
+                  <span class="pf-crown" title="Destaque">♛</span>
+                </div>
+                <span class="pf-role">Estudante</span>
+                <p class="pf-quote" id="profileSubtitle">"Disciplina hoje, liberdade amanhã."</p>
+              </div>
+            </div>
+
+            <div class="pf-section">
+              <div class="pf-section-head">
+                <h4>Informações do Perfil</h4>
+                <button type="button" class="pf-edit-btn" id="toggleEditProfileBtn">✎ Editar</button>
+              </div>
+              <dl class="pf-kv">
+                <div><dt>👤 Nome de Usuário</dt><dd id="infoName">Cauã Henrique</dd></div>
+                <div><dt>🎯 Objetivo / Instituição</dt><dd id="infoGoal">Fatec · Cibersegurança</dd></div>
+                <div><dt>📅 Meta Principal</dt><dd id="infoDate">ENEM 2027</dd></div>
+              </dl>
+            </div>
+
+            <div class="pf-section">
+              <div class="pf-section-head">
+                <h4>✦ Sobre Você</h4>
+                <button type="button" class="pf-edit-btn" id="toggleEditBioBtn">✎ Editar</button>
+              </div>
+              <p class="pf-bio" id="profileBioView">
+                Um estudante determinado a evoluir. Busco consistência diária para o ENEM 2027.
+              </p>
+              <div class="pf-tags">
+                <span>#Estudos</span>
+                <span>#Foco</span>
+                <span>#Tecnologia</span>
+                <span>#ENEM2027</span>
+              </div>
+            </div>
+          </article>
+        </aside>
+      </div>
+    </div>
+
+    <article class="pf-block pf-posters-card" id="postersShowcaseCard" hidden>
+      <div class="pf-head">
+        <div>
+          <div class="eyebrow">PÔSTERES · FOTOS E ÁUDIOS</div>
+          <h3>Pôsteres de Hobbies &amp; Interesses</h3>
+        </div>
+        <button type="button" class="pf-edit-btn" id="managePostersBtn">＋ Gerenciar pôsteres</button>
+      </div>
+      <div class="posters-grid" id="postersGrid"></div>
+    </article>
+    </section>
+
+    <!-- ABA 6: CONFIGURAÇÕES -->
+    <section class="view" id="settings">
+      <div class="view-intro"><div><div class="eyebrow">PREFERÊNCIAS</div><h2>Configurações</h2><p>Personalize as datas do seu planejamento e gerencie seus dados.</p></div></div>
+      <div class="settings-grid">
+        <article class="panel settings-card">
+          <div class="eyebrow">CALENDÁRIO</div><h3>Datas importantes</h3>
+          <label>Data prevista do ENEM<input type="date" id="examDate"></label>
+          <label>Desbloqueio Fatec<input type="date" id="fatecDate"></label>
+          <label>Desbloqueio FIAP<input type="date" id="fiapDate"></label>
+          <button class="button-primary" id="saveDates">Salvar datas</button>
+          <p class="form-hint">As datas são editáveis e servem como referência pessoal. Consulte os editais oficiais para confirmar os calendários.</p>
+        </article>
+        <article class="panel settings-card">
+          <div class="eyebrow">DADOS LOCAIS</div><h3>Backup e restauração</h3>
+          <p>Seus dados ficam salvos no LocalStorage deste navegador.</p>
+          <button class="button-outline full-button" id="exportData">↓ Exportar backup (.json)</button>
+          <label class="import-label">↑ Importar backup<input type="file" id="importData" accept="application/json" hidden></label>
+          <div class="danger-zone"><b>Zona de atenção</b><p>Apagar os dados remove registros, tarefas e configurações salvos neste navegador.</p><button class="button-danger" id="clearData">Apagar todos os dados</button></div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer"><span>STUDYCORE · ENEM 2027</span><span>Planejamento pessoal de estudos</span></footer>
+  </main>
+</div>
+
+<nav class="mobile-nav">
+  <button class="active" data-view="dashboard"><span>▦</span>Início</button>
+  <button data-view="schedule"><span>▤</span>Cronograma</button>
+  <button data-view="records"><span>＋</span>Registros</button>
+  <button data-view="performance"><span>▥</span>Desempenho</button>
+</nav>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header"><div><div class="eyebrow" id="modalEyebrow">NOVO REGISTRO</div><h3 id="modalTitle">Adicionar atividade</h3></div><button class="icon-button close-modal" id="closeModal">×</button></div>
+    <form id="recordForm">
+      <input type="hidden" id="recordId">
+      <div class="form-grid">
+        <label class="full-field">Tipo de atividade<select id="recordType" required><option value="study">Horas estudadas</option><option value="questions">Questões resolvidas</option><option value="lesson">Aulas assistidas</option><option value="flashcards">Flashcards realizados</option><option value="review">Revisões concluídas</option><option value="mock">Simulado realizado</option><option value="essay">Redação realizada</option></select></label>
+        <label>Quantidade<input id="recordAmount" type="number" min="0" step="0.25" required placeholder="Ex.: 2"></label>
+        <label>Data<input id="recordDate" type="date" required></label>
+        <label class="full-field">Matéria / área<input id="recordSubject" type="text" placeholder="Ex.: Matemática, Natureza..."></label>
+        <label class="full-field" id="scoreField" hidden>Nota / percentual<input id="recordScore" type="number" min="0" max="1000" step="0.1" placeholder="Percentual de acertos ou nota da redação"></label>
+        <label class="full-field">Observações<textarea id="recordNote" rows="3" placeholder="Anotações opcionais..."></textarea></label>
+      </div>
+      <div class="modal-actions"><button type="button" class="button-quiet" id="cancelRecord">Cancelar</button><button type="submit" class="button-primary">Salvar registro</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="profileEditBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="profileEditTitle">
+    <div class="modal-header">
+      <div>
+        <div class="eyebrow">PERSONALIZAÇÃO</div>
+        <h3 id="profileEditTitle">Editar perfil</h3>
+      </div>
+      <button type="button" class="icon-button" id="closeProfileEditModal">×</button>
+    </div>
+
+    <div class="form-grid">
+      <label>
+        Nome
+        <input type="text" id="profileName">
+      </label>
+      <label>
+        Objetivo / Curso
+        <input type="text" id="profileGoal">
+      </label>
+      <label class="full-field">
+        Instituição
+        <input type="text" id="profileInstitution">
+      </label>
+      <label class="full-field">
+        Sobre você
+        <textarea id="profileBio" rows="3"></textarea>
+      </label>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="button-quiet" id="cancelProfileEditModal">Cancelar</button>
+      <button type="button" class="button-primary" id="saveProfile">Salvar perfil</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
