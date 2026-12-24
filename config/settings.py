@@ -121,7 +121,7 @@ STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 STATICFILES_DIRS = [
-    BASE_DIR / 'estático',
+    BASE_DIR / 'static',
 ]
 ALLOWED_HOSTS = [
     'plano-enem2027.onrender.com',
