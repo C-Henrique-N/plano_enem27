@@ -2,6 +2,8 @@
    STUDYCORE — CENTRAL DE ESTUDOS ENEM 2027
    Funcionalidades principais
 ========================================================= */
+if (!window.__studycoreLoaded) {
+  window.__studycoreLoaded = true;
 
 const $ = (id) => document.getElementById(id);
 
@@ -1400,3 +1402,4 @@ $("openAchievementsModal")?.addEventListener("click", () => {
 });
 
 $("managePostersBtn")?.addEventListener("click", () => openProfileEditModal("posters"));
+} // fim de window.__studycoreLoaded
