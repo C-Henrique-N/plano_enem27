@@ -1068,3 +1068,64 @@ th { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: v
   #profile .pf-stats,
   #profile .pf-achievements { grid-template-columns: 1fr; }
 }
+
+body.has-site-bg {
+  background-image:
+    linear-gradient(180deg, rgba(9, 5, 7, 0.72) 0%, rgba(9, 5, 7, 0.88) 100%),
+    var(--site-bg-cover);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.poster-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.poster-inline-input {
+  min-height: 36px;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+.poster-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.poster-audio-name {
+  font-size: 10px;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.poster-manager-drawer[hidden] { display: none; }
+
+body.has-site-bg {
+  background-image:
+    linear-gradient(180deg, rgba(9, 5, 7, 0.72) 0%, rgba(9, 5, 7, 0.88) 100%),
+    var(--site-bg-cover);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.poster-inline-input { min-height: 36px; padding: 7px 10px; font-size: 12px; }
+.poster-action-btn {
+  display: flex; align-items: center; justify-content: center; min-height: 34px;
+  padding: 6px 10px; border-radius: 9px; border: 1px solid var(--line-strong);
+  background: var(--surface-raised); color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.poster-audio-name { font-size: 10px; color: var(--muted); word-break: break-all; }

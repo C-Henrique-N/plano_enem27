@@ -39,6 +39,44 @@ if (!window.__studycoreLoaded) {
     if (event.key === "Escape") setMobileDrawer(false);
   });
 
+  // Alternar painel de criar/editar pôsteres
+$("togglePosterManagerBtn")?.addEventListener("click", () => {
+  const drawer = $("posterManagerDrawer");
+  if (!drawer) return;
+  drawer.hidden = !drawer.hidden;
+  if (!drawer.hidden) renderPosters();
+});
+
+// Fundo geral do site (separado do banner)
+$("siteBgUpload")?.addEventListener("change", async (e) => {
+  const file = e.target.files?.[0];
+  if (!file || !file.type.startsWith("image/")) return;
+  try {
+    const bg = await fileToCompressedDataUrl(file, 1600, 0.75);
+    data.customization = { ...(data.customization || {}), siteBg: bg };
+    saveData();
+    applyProfileCustomization();
+    showToast("Fundo do layout atualizado!");
+  } catch {
+    showToast("Imagem grande demais para o armazenamento local.");
+  }
+  e.target.value = "";
+});
+
+$("clearSiteBgBtn")?.addEventListener("click", () => {
+  data.customization = { ...(data.customization || {}), siteBg: "" };
+  saveData();
+  applyProfileCustomization();
+  showToast("Fundo do site removido.");
+});
+
+$("clearBannerCoverBtn")?.addEventListener("click", () => {
+  data.customization = { ...(data.customization || {}), cover: "" };
+  saveData();
+  applyProfileCustomization();
+  showToast("Banner removido.");
+});
+
 const STORAGE_KEY = "studycore_enem_2027";
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -628,10 +666,6 @@ function renderPosters() {
   const settingsGrid = $("postersSettingsGrid");
   const posters = data.posters || [];
 
-  if (showcaseCard) {
-    showcaseCard.hidden = posters.length === 0;
-  }
-
   if (grid) {
     grid.innerHTML = posters.map(p => `
       <article class="poster-card poster-showcase-card" data-poster-id="${p.id}">
@@ -746,6 +780,12 @@ function applyProfileCustomization() {
 
   renderAchievements();
   renderPosters();
+
+  document.documentElement.style.setProperty(
+  "--site-bg-cover",
+  cust.siteBg ? `url("${cust.siteBg}")` : "none"
+);
+document.body.classList.toggle("has-site-bg", Boolean(cust.siteBg));
 }
 
 function renderProfileProgressChart() {
