@@ -10,6 +10,14 @@
   --mobile-accent-bright: #ff2a55;
 }
 
+/* Elementos exclusivos do drawer (ocultos no desktop) */
+.mobile-menu-btn,
+.mobile-drawer-backdrop,
+.sidebar-top-mobile,
+.mobile-drawer-close {
+  display: none;
+}
+
 @media (max-width: 980px) {
   html,
   body {
@@ -20,12 +28,120 @@
       linear-gradient(180deg, #12060a 0%, var(--mobile-bg) 42%);
   }
 
+  body.mobile-drawer-open {
+    overflow: hidden;
+  }
+
   .app-shell {
     grid-template-columns: minmax(0, 1fr);
     min-height: 100dvh;
   }
 
-  .sidebar {
+  /* =========================================================
+     DRAWER LATERAL MOBILE (estilo referencia)
+  ========================================================= */
+  .mobile-menu-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    border: 1px solid var(--mobile-line-strong);
+    background: rgba(20, 11, 14, 0.92);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .mobile-drawer-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.68);
+    backdrop-filter: blur(4px);
+    z-index: 80;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .mobile-drawer-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .app-shell .sidebar {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(304px, 85vw);
+    height: 100dvh;
+    z-index: 90;
+    transform: translateX(-105%);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-y: auto;
+    background: linear-gradient(180deg, #190b10 0%, var(--mobile-bg) 100%);
+    border-right: 1px solid var(--mobile-line-strong);
+    box-shadow: 20px 0 50px rgba(0, 0, 0, 0.7);
+  }
+
+  body.mobile-drawer-open .app-shell .sidebar {
+    transform: translateX(0);
+  }
+
+  .sidebar-top-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--mobile-line);
+  }
+
+  .mobile-drawer-close {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid var(--mobile-line-strong);
+    background: var(--mobile-surface);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .app-shell .sidebar .nav-link {
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+  }
+
+  .app-shell .sidebar .nav-link::after {
+    content: "›";
+    color: var(--muted, #96818a);
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .app-shell .sidebar .sidebar-bottom {
+    margin-top: auto;
+    position: sticky;
+    bottom: 0;
+    padding-top: 10px;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(180deg, rgba(14, 7, 11, 0.92), var(--mobile-bg) 45%);
+  }
+
+  /* Oculta a barra inferior para não duplicar com o drawer */
+  .mobile-nav {
     display: none;
   }
 
@@ -41,7 +157,7 @@
 
   /* AREA PRINCIPAL E TOPBAR */
   .main-area {
-    padding: 14px 14px calc(86px + env(safe-area-inset-bottom, 0px));
+    padding: 14px 14px calc(28px + env(safe-area-inset-bottom, 0px));
   }
 
   .topbar {
@@ -352,7 +468,7 @@
   .toast {
     left: 14px;
     right: 14px;
-    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
     text-align: center;
     border-color: var(--mobile-accent-bright);
   }
@@ -363,31 +479,6 @@
     gap: 6px;
     text-align: center;
     margin-top: 24px;
-  }
-
-  /* BARRA INFERIOR FIXA */
-  .mobile-nav {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    background: rgba(13, 6, 9, 0.96);
-    backdrop-filter: blur(10px);
-    border-top-color: var(--mobile-line);
-  }
-
-  .mobile-nav button {
-    min-height: 52px;
-    padding: 8px 4px;
-    font-size: 10px;
-    font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .mobile-nav button.active {
-    color: var(--mobile-accent-bright);
-    font-weight: 800;
   }
 }
 

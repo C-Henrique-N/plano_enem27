@@ -17,6 +17,16 @@
 <body>
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top-mobile">
+      <div class="mini-profile">
+        <div class="avatar" id="drawerAvatar">CH</div>
+        <div>
+          <strong id="drawerName">Cauã Henrique</strong>
+          <small>Plano ENEM 2027</small>
+        </div>
+      </div>
+      <button type="button" class="mobile-drawer-close" id="closeMobileDrawer" aria-label="Fechar menu">✕</button>
+    </div>
     <a class="brand" href="#" aria-label="Central de Estudos">
       <span class="brand-mark">C<span>+</span></span>
       <span><strong>STUDY<span>CORE</span></strong><small>ENEM 2027 WORKSPACE</small></span>
@@ -51,6 +61,7 @@
 
   <main class="main-area">
     <header class="topbar">
+      <button type="button" class="mobile-menu-btn" id="openMobileDrawer" aria-label="Abrir menu" aria-expanded="false">☰</button>
       <div class="mobile-brand"><span class="brand-mark">C<span>+</span></span><b>STUDYCORE</b></div>
       <div class="page-heading">
         <div class="eyebrow">CENTRAL DE PREPARAÇÃO <span>/</span> 2027</div>
@@ -425,6 +436,7 @@
   </main>
 </div>
 
+<div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" hidden></div>
 <nav class="mobile-nav">
   <button class="active" data-view="dashboard"><span>▦</span>Início</button>
   <button data-view="schedule"><span>▤</span>Cronograma</button>

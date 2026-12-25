@@ -5,6 +5,31 @@
 if (!window.__studycoreLoaded) {
   window.__studycoreLoaded = true;
 
+  const mobileDrawerBackdrop = $("mobileDrawerBackdrop");
+  const openMobileDrawerBtn = $("openMobileDrawer");
+  const closeMobileDrawerBtn = $("closeMobileDrawer");
+
+  function setMobileDrawer(open) {
+    document.body.classList.toggle("mobile-drawer-open", open);
+    if (openMobileDrawerBtn) openMobileDrawerBtn.setAttribute("aria-expanded", String(open));
+    if (mobileDrawerBackdrop) {
+      mobileDrawerBackdrop.hidden = !open;
+      mobileDrawerBackdrop.classList.toggle("open", open);
+    }
+  }
+
+  openMobileDrawerBtn?.addEventListener("click", () => setMobileDrawer(true));
+  closeMobileDrawerBtn?.addEventListener("click", () => setMobileDrawer(false));
+  mobileDrawerBackdrop?.addEventListener("click", () => setMobileDrawer(false));
+
+  document.querySelectorAll(".sidebar [data-view]").forEach((btn) => {
+    btn.addEventListener("click", () => setMobileDrawer(false));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setMobileDrawer(false);
+  });
+
 const $ = (id) => document.getElementById(id);
 
 const STORAGE_KEY = "studycore_enem_2027";
