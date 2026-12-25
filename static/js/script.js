@@ -39,13 +39,40 @@ if (!window.__studycoreLoaded) {
     if (event.key === "Escape") setMobileDrawer(false);
   });
 
-  // Alternar painel de criar/editar pôsteres
-$("togglePosterManagerBtn")?.addEventListener("click", () => {
-  const drawer = $("posterManagerDrawer");
-  if (!drawer) return;
-  drawer.hidden = !drawer.hidden;
-  if (!drawer.hidden) renderPosters();
-});
+  function openPosterManager() {
+    const backdrop = $("posterManagerBackdrop");
+    if (!backdrop) return;
+    backdrop.hidden = false;
+    backdrop.style.display = "flex";
+    renderPosters();
+  }
+
+  function closePosterManager() {
+    const backdrop = $("posterManagerBackdrop");
+    if (!backdrop) return;
+    backdrop.hidden = true;
+    backdrop.style.display = "none";
+  }
+
+  $("togglePosterManagerBtn")?.addEventListener("click", openPosterManager);
+  $("closePosterManagerBtn")?.addEventListener("click", closePosterManager);
+  $("posterManagerBackdrop")?.addEventListener("click", event => {
+    if (event.target === $("posterManagerBackdrop")) closePosterManager();
+  });
+
+  $("posterImageInput")?.addEventListener("change", event => {
+    const file = event.target.files?.[0];
+    if ($("posterImageName")) {
+      $("posterImageName").textContent = file ? file.name : "Nenhum arquivo";
+    }
+  });
+
+  $("posterAudioInput")?.addEventListener("change", event => {
+    const file = event.target.files?.[0];
+    if ($("posterAudioName")) {
+      $("posterAudioName").textContent = file ? file.name : "Nenhum arquivo";
+    }
+  });
 
 // Fundo geral do site (separado do banner)
 $("siteBgUpload")?.addEventListener("change", async (e) => {
@@ -838,7 +865,8 @@ function renderProfileProgressChart() {
     const x = padL + (idx / days.length) * plotW + ((plotW / days.length) - barW) / 2;
     const bh = (d.sum / maxVal) * plotH;
     const y = padT + plotH - bh;
-    ctx.fillStyle = d.sum > 0 ? "#ff2a55" : "rgba(255,255,255,0.12)";
+    const accentColor = getComputedStyle(document.documentElement).getPropertyValue("--accent-bright").trim() || "#86b84e";
+    ctx.fillStyle = d.sum > 0 ? accentColor : "rgba(255,255,255,0.12)";
     ctx.beginPath();
     ctx.roundRect(x, y, barW, Math.max(2, bh), [3, 3, 0, 0]);
     ctx.fill();
@@ -968,24 +996,28 @@ $("saveProfile")?.addEventListener("click", () => {
   showToast("Perfil atualizado!");
 });
 
-$("avatarUpload")?.addEventListener("change", event => {
-  const file = event.target.files[0];
+$("avatarUpload")?.addEventListener("change", async event => {
+  const file = event.target.files?.[0];
   if (!file || !file.type.startsWith("image/")) {
     showToast("Selecione uma imagem válida.");
+    event.target.value = "";
     return;
   }
-  if (file.size > 2 * 1024 * 1024) {
-    showToast("A imagem deve ter no máximo 2 MB.");
-    return;
-  }
-  const reader = new FileReader();
-  reader.onload = () => {
-    data.profile.avatar = reader.result;
+  try {
+    let compressed = "";
+    try {
+      compressed = await fileToCompressedDataUrl(file, 512, 0.85);
+    } catch {
+      compressed = await fileToDataUrl(file);
+    }
+    data.profile.avatar = compressed;
     saveData();
     renderProfile();
     showToast("Foto de perfil atualizada!");
-  };
-  reader.readAsDataURL(file);
+  } catch {
+    showToast("Não foi possível carregar a foto de perfil.");
+  }
+  event.target.value = "";
 });
 
 $("bannerColorInput")?.addEventListener("input", e => {
@@ -1059,7 +1091,9 @@ async function addPosterItem({ isAudio }) {
     $("posterTitle").value = "";
     $("posterCaption").value = "";
     $("posterImageInput").value = "";
+    if ($("posterImageName")) $("posterImageName").textContent = "Nenhum arquivo";
     if ($("posterAudioInput")) $("posterAudioInput").value = "";
+    if ($("posterAudioName")) $("posterAudioName").textContent = "Nenhum arquivo";
     showToast(isAudio ? "Pôster com áudio adicionado!" : "Pôster de foto adicionado!");
   } catch {
     showToast("Não foi possível salvar o pôster.");

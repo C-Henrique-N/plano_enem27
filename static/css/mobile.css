@@ -1,13 +1,13 @@
 /* mobile.css — Versao mobile completa alinhada com style.css (carregar APOS style.css) */
 
 :root {
-  --mobile-bg: #090507;
-  --mobile-panel: #140b0e;
-  --mobile-surface: #1d1015;
-  --mobile-line: rgba(255, 42, 85, 0.18);
-  --mobile-line-strong: rgba(255, 42, 85, 0.38);
-  --mobile-accent: #b91c3c;
-  --mobile-accent-bright: #ff2a55;
+  --mobile-bg: #080b07;
+  --mobile-panel: #0f140d;
+  --mobile-surface: #161e13;
+  --mobile-line: rgba(134, 184, 78, 0.2);
+  --mobile-line-strong: rgba(134, 184, 78, 0.4);
+  --mobile-accent: #5f8c32;
+  --mobile-accent-bright: #86b84e;
 }
 
 .mobile-menu-btn,
@@ -85,7 +85,7 @@
     transform: translateX(-105%);
     transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     overflow-y: auto;
-    background: linear-gradient(180deg, #190b10 0%, var(--mobile-bg) 100%);
+    background: linear-gradient(180deg, #11180e 0%, var(--mobile-bg) 100%);
     border-right: 1px solid var(--mobile-line-strong);
     box-shadow: 20px 0 50px rgba(0, 0, 0, 0.7);
   }
@@ -127,7 +127,7 @@
 
   .app-shell .sidebar .nav-link::after {
     content: "›";
-    color: var(--muted, #96818a);
+    color: var(--muted, #899683);
     font-size: 16px;
     line-height: 1;
   }
@@ -152,7 +152,7 @@
   .brand-mark {
     background: linear-gradient(135deg, var(--mobile-accent-bright), var(--mobile-accent));
     color: #fff;
-    box-shadow: 0 0 16px rgba(255, 42, 85, 0.32);
+    box-shadow: 0 0 16px rgba(134, 184, 78, 0.32);
   }
 
   .main-area {
@@ -199,8 +199,8 @@
     border-radius: 16px;
     border-color: var(--mobile-line-strong);
     background:
-      radial-gradient(circle at 75% 15%, rgba(255, 42, 85, 0.28), transparent 55%),
-      linear-gradient(135deg, #1f0c12 0%, #0d0609 100%);
+      radial-gradient(circle at 75% 15%, rgba(134, 184, 78, 0.28), transparent 55%),
+      linear-gradient(135deg, #131d10 0%, #080c07 100%);
   }
 
   .cover-upload {
@@ -293,7 +293,7 @@
 
   .week-tabs button.selected {
     border-color: var(--mobile-accent-bright);
-    background: rgba(255, 42, 85, 0.18);
+    background: rgba(134, 184, 78, 0.18);
   }
 
   .schedule-day {
@@ -343,7 +343,7 @@
     max-height: 92dvh;
     border-radius: 18px 18px 0 0;
     padding: 18px 16px calc(20px + env(safe-area-inset-bottom, 0px));
-    background: linear-gradient(180deg, #1b0d13 0%, #10080c 100%);
+    background: linear-gradient(180deg, #121a0f 0%, #0b1009 100%);
     border-color: var(--mobile-line-strong);
   }
 
