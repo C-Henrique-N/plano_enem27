@@ -5,32 +5,39 @@
 if (!window.__studycoreLoaded) {
   window.__studycoreLoaded = true;
 
-  const mobileDrawerBackdrop = $("mobileDrawerBackdrop");
-  const openMobileDrawerBtn = $("openMobileDrawer");
-  const closeMobileDrawerBtn = $("closeMobileDrawer");
+  const $ = (id) => document.getElementById(id);
 
   function setMobileDrawer(open) {
+    const backdrop = $("mobileDrawerBackdrop");
+    const openBtn = $("openMobileDrawer");
+
     document.body.classList.toggle("mobile-drawer-open", open);
-    if (openMobileDrawerBtn) openMobileDrawerBtn.setAttribute("aria-expanded", String(open));
-    if (mobileDrawerBackdrop) {
-      mobileDrawerBackdrop.hidden = !open;
-      mobileDrawerBackdrop.classList.toggle("open", open);
+    if (openBtn) openBtn.setAttribute("aria-expanded", String(open));
+    if (backdrop) {
+      backdrop.hidden = !open;
+      backdrop.classList.toggle("open", open);
     }
   }
 
-  openMobileDrawerBtn?.addEventListener("click", () => setMobileDrawer(true));
-  closeMobileDrawerBtn?.addEventListener("click", () => setMobileDrawer(false));
-  mobileDrawerBackdrop?.addEventListener("click", () => setMobileDrawer(false));
+  document.addEventListener("DOMContentLoaded", () => {
+    $("openMobileDrawer")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      setMobileDrawer(true);
+    });
+    $("closeMobileDrawer")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      setMobileDrawer(false);
+    });
+    $("mobileDrawerBackdrop")?.addEventListener("click", () => setMobileDrawer(false));
 
-  document.querySelectorAll(".sidebar [data-view]").forEach((btn) => {
-    btn.addEventListener("click", () => setMobileDrawer(false));
+    document.querySelectorAll(".sidebar [data-view]").forEach((btn) => {
+      btn.addEventListener("click", () => setMobileDrawer(false));
+    });
   });
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") setMobileDrawer(false);
   });
-
-const $ = (id) => document.getElementById(id);
 
 const STORAGE_KEY = "studycore_enem_2027";
 
