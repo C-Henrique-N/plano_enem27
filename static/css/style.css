@@ -938,6 +938,15 @@ th { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: v
 #profile .pf-avatar-box { position: relative; width: 84px; height: 84px; flex: 0 0 84px; }
 
 #profile .profile-avatar,
+#profile .pf-avatar-box {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  flex: 0 0 84px;
+  z-index: 2;
+}
+
+#profile .profile-avatar,
 #profile .pf-avatar {
   width: 84px;
   height: 84px;
@@ -951,22 +960,26 @@ th { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: v
   border: 2px solid var(--accent-bright);
   box-shadow: 0 0 0 4px rgba(134, 184, 78, 0.14);
   overflow: hidden;
+  background-size: cover;
+  background-position: center;
 }
 
 #profile .pf-avatar-edit {
   position: absolute;
   right: 0;
   bottom: 0;
+  z-index: 3;
   width: 26px;
   height: 26px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   background: var(--accent-bright);
-  color: #fff;
+  color: #080b07;
   font-size: 12px;
   font-weight: 800;
-  border: 2px solid #140b0e;
+  border: 2px solid var(--panel, #0f140d);
+  pointer-events: auto;
   cursor: pointer;
 }
 

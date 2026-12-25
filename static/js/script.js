@@ -1508,4 +1508,37 @@ $("openAchievementsModal")?.addEventListener("click", () => {
 });
 
 $("managePostersBtn")?.addEventListener("click", () => openProfileEditModal("posters"));
-} // fim de window.__studycoreLoaded
+} 
+
+document.addEventListener("DOMContentLoaded", () => {
+  const avatarInput = document.getElementById("avatarUpload");
+  if (!avatarInput || avatarInput.dataset.bound === "1") return;
+  avatarInput.dataset.bound = "1";
+
+  avatarInput.addEventListener("change", async (event) => {
+    const file = event.target.files?.[0];
+    if (!file || !file.type.startsWith("image/")) {
+      showToast("Selecione uma imagem válida.");
+      event.target.value = "";
+      return;
+    }
+
+    try {
+      let compressed = "";
+      try {
+        compressed = await fileToCompressedDataUrl(file, 512, 0.85);
+      } catch {
+        compressed = await fileToDataUrl(file);
+      }
+
+      data.profile.avatar = compressed;
+      saveData();
+      renderProfile();
+      showToast("Foto de perfil atualizada!");
+    } catch {
+      showToast("Não foi possível carregar a foto de perfil.");
+    } finally {
+      event.target.value = "";
+    }
+  });
+});
