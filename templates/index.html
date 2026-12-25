@@ -72,7 +72,6 @@
       </div>
     </header>
 
-    <!-- ABA 1: VISÃO GERAL -->
     <section class="view active" id="dashboard">
       <div class="welcome-banner profile-banner" id="profileBanner">
         <div class="banner-profile-info">
@@ -102,8 +101,6 @@
           <span>dias restantes</span>
           <div class="countdown-date">Data prevista: <b id="examDateLabel">Novembro de 2027</b></div>
         </div>
-        <div class="banner-orb orb-one"></div>
-        <div class="banner-orb orb-two"></div>
       </div>
 
       <div class="section-title-row">
@@ -213,7 +210,6 @@
       <p class="muted-note">Os cadeados são cinza enquanto cada etapa estiver bloqueada. As datas são marcos editáveis do seu planejamento, não datas oficiais de prova ou matrícula.</p>
     </section>
 
-    <!-- ABA 2: CRONOGRAMA -->
     <section class="view" id="schedule">
       <div class="view-intro">
         <div><div class="eyebrow">ORGANIZAÇÃO SEMANAL</div><h2>Seu cronograma</h2><p>Um ciclo de quatro semanas que alterna Exatas e Natureza com Humanas e Linguagens.</p></div>
@@ -246,7 +242,6 @@
       </div>
     </section>
 
-    <!-- ABA 3: REGISTROS -->
     <section class="view" id="records">
       <div class="view-intro">
         <div><div class="eyebrow">ACOMPANHAMENTO INDIVIDUAL</div><h2>Registros de estudo</h2><p>Registre o que você fez. Seus indicadores serão atualizados automaticamente.</p></div>
@@ -264,7 +259,6 @@
       </div>
     </section>
 
-    <!-- ABA 4: DESEMPENHO -->
     <section class="view" id="performance">
       <div class="view-intro">
         <div><div class="eyebrow">DADOS E EVOLUÇÃO</div><h2>Painel de desempenho</h2><p>Visualize sua consistência, compare períodos e identifique pontos que merecem atenção.</p></div>
@@ -283,161 +277,112 @@
       </div>
     </section>
 
-    <!-- ABA 5: PERFIL PERSONALIZÁVEL -->
     <section class="view" id="profile">
-    <div class="pf-stage" id="profileShowcaseBanner">
-      <div class="pf-cover-actions">
-        <label class="pf-cover-btn">
-          <span>🖼 Editar Banner</span>
-          <input type="file" id="profileCoverUpload" accept="image/*" hidden>
-        </label>
-      </div>
-
-      <div class="pf-layout">
-
-        <!-- COLUNA ESQUERDA: ESTATÍSTICAS, CONQUISTAS E GRÁFICO -->
-        <div class="pf-main">
-          <article class="pf-block">
-            <div class="pf-head">
-              <h3><span class="pf-ico">📊</span> Suas Estatísticas</h3>
-              <button type="button" class="pf-link" data-view="performance">Ver mais →</button>
-            </div>
-            <div class="pf-stats">
-              <div class="pf-stat pf-stat--days">
-                <span class="pf-stat-ico">📅</span>
-                <b id="profileHours">0h</b>
-                <small>Horas Estudadas</small>
-              </div>
-              <div class="pf-stat pf-stat--studied">
-                <span class="pf-stat-ico">✓</span>
-                <b id="profileQuestions">0</b>
-                <small>Questões</small>
-              </div>
-              <div class="pf-stat pf-stat--streak">
-                <span class="pf-stat-ico">🔥</span>
-                <b id="profileMocks">0</b>
-                <small>Simulados</small>
-              </div>
-              <div class="pf-stat pf-stat--tasks">
-                <span class="pf-stat-ico">🏆</span>
-                <b id="profileDoneTasks">0</b>
-                <small>Tarefas Feitas</small>
-              </div>
-            </div>
-          </article>
-
-          <article class="pf-block">
-            <div class="pf-head">
-              <h3><span class="pf-ico">🏆</span> Conquistas</h3>
-              <button type="button" class="pf-link" id="openAchievementsModal">Ver todas →</button>
-            </div>
-            <div class="pf-achievements" id="achievementsGrid"></div>
-          </article>
-
-          <article class="pf-block">
-            <div class="pf-head">
-              <h3><span class="pf-ico">📈</span> Seu Progresso</h3>
-              <span class="pf-chip">Últimos 30 dias</span>
-            </div>
-            <div class="pf-chart-wrap">
-              <canvas id="profileProgressChart" height="190"></canvas>
-            </div>
-          </article>
+      <div class="pf-stage" id="profileShowcaseBanner">
+        <div class="pf-cover-actions">
+          <label class="pf-cover-btn">
+            <span>🖼 Editar Banner</span>
+            <input type="file" id="profileCoverUpload" accept="image/*" hidden>
+          </label>
         </div>
 
-        <!-- COLUNA DIREITA: IDENTIDADE + INFORMAÇÕES + SOBRE VOCÊ -->
-        <aside class="pf-side">
-          <article class="pf-block pf-identity-card">
-            <div class="pf-user-hero">
-              <div class="pf-avatar-box">
-                <div class="profile-avatar pf-avatar" id="profileAvatar">CH</div>
-                <label class="pf-avatar-edit" title="Trocar foto">
-                  ✓<input type="file" id="avatarUpload" accept="image/*" hidden>
-                </label>
+        <div class="pf-layout">
+          <div class="pf-main">
+            <article class="pf-block">
+              <div class="pf-head">
+                <h3><span class="pf-ico">📊</span> Suas Estatísticas</h3>
+                <button type="button" class="pf-link" data-view="performance">Ver mais →</button>
               </div>
-              <div class="pf-user-meta">
-                <div class="pf-name-line">
-                  <h2 id="profileDisplayName">Cauã Henrique</h2>
-                  <span class="pf-crown" title="Destaque">♛</span>
+              <div class="pf-stats">
+                <div class="pf-stat pf-stat--days"><span class="pf-stat-ico">📅</span><b id="profileHours">0h</b><small>Horas Estudadas</small></div>
+                <div class="pf-stat pf-stat--studied"><span class="pf-stat-ico">✓</span><b id="profileQuestions">0</b><small>Questões</small></div>
+                <div class="pf-stat pf-stat--streak"><span class="pf-stat-ico">🔥</span><b id="profileMocks">0</b><small>Simulados</small></div>
+                <div class="pf-stat pf-stat--tasks"><span class="pf-stat-ico">🏆</span><b id="profileDoneTasks">0</b><small>Tarefas Feitas</small></div>
+              </div>
+            </article>
+
+            <article class="pf-block">
+              <div class="pf-head">
+                <h3><span class="pf-ico">🏆</span> Conquistas</h3>
+                <button type="button" class="pf-link" id="openAchievementsModal">Ver todas →</button>
+              </div>
+              <div class="pf-achievements" id="achievementsGrid"></div>
+            </article>
+
+            <article class="pf-block">
+              <div class="pf-head">
+                <h3><span class="pf-ico">📈</span> Seu Progresso</h3>
+                <span class="pf-chip">Últimos 30 dias</span>
+              </div>
+              <div class="pf-chart-wrap">
+                <canvas id="profileProgressChart" height="190"></canvas>
+              </div>
+            </article>
+          </div>
+
+          <aside class="pf-side">
+            <article class="pf-block pf-identity-card">
+              <div class="pf-user-hero">
+                <div class="pf-avatar-box">
+                  <div class="profile-avatar pf-avatar" id="profileAvatar">CH</div>
+                  <label class="pf-avatar-edit" title="Trocar foto">
+                    ✓<input type="file" id="avatarUpload" accept="image/*" hidden>
+                  </label>
                 </div>
-                <span class="pf-role">Estudante</span>
-                <p class="pf-quote" id="profileSubtitle">"Disciplina hoje, liberdade amanhã."</p>
+                <div class="pf-user-meta">
+                  <div class="pf-name-line">
+                    <h2 id="profileDisplayName">Cauã Henrique</h2>
+                    <span class="pf-crown" title="Destaque">♛</span>
+                  </div>
+                  <span class="pf-role">Estudante</span>
+                  <p class="pf-quote" id="profileSubtitle">"Disciplina hoje, liberdade amanhã."</p>
+                </div>
               </div>
-            </div>
 
-            <div class="pf-section">
-              <div class="pf-section-head">
-                <h4>Informações do Perfil</h4>
-                <button type="button" class="pf-edit-btn" id="toggleEditProfileBtn">✎ Editar</button>
+              <div class="pf-section">
+                <div class="pf-section-head">
+                  <h4>Informações do Perfil</h4>
+                  <button type="button" class="pf-edit-btn" id="toggleEditProfileBtn">✎ Editar</button>
+                </div>
+                <dl class="pf-kv">
+                  <div><dt>👤 Nome de Usuário</dt><dd id="infoName">Cauã Henrique</dd></div>
+                  <div><dt>🎯 Objetivo / Instituição</dt><dd id="infoGoal">Fatec · Cibersegurança</dd></div>
+                  <div><dt>📅 Meta Principal</dt><dd id="infoDate">ENEM 2027</dd></div>
+                </dl>
               </div>
-              <dl class="pf-kv">
-                <div><dt>👤 Nome de Usuário</dt><dd id="infoName">Cauã Henrique</dd></div>
-                <div><dt>🎯 Objetivo / Instituição</dt><dd id="infoGoal">Fatec · Cibersegurança</dd></div>
-                <div><dt>📅 Meta Principal</dt><dd id="infoDate">ENEM 2027</dd></div>
-              </dl>
-            </div>
 
-            <div class="pf-section">
-              <div class="pf-section-head">
-                <h4>✦ Sobre Você</h4>
-                <button type="button" class="pf-edit-btn" id="toggleEditBioBtn">✎ Editar</button>
+              <div class="pf-section">
+                <div class="pf-section-head">
+                  <h4>✦ Sobre Você</h4>
+                  <button type="button" class="pf-edit-btn" id="toggleEditBioBtn">✎ Editar</button>
+                </div>
+                <p class="pf-bio" id="profileBioView">
+                  Um estudante determinado a evoluir. Busco consistência diária para o ENEM 2027.
+                </p>
+                <div class="pf-tags">
+                  <span>#Estudos</span>
+                  <span>#Foco</span>
+                  <span>#Tecnologia</span>
+                  <span>#ENEM2027</span>
+                </div>
               </div>
-              <p class="pf-bio" id="profileBioView">
-                Um estudante determinado a evoluir. Busco consistência diária para o ENEM 2027.
-              </p>
-              <div class="pf-tags">
-                <span>#Estudos</span>
-                <span>#Foco</span>
-                <span>#Tecnologia</span>
-                <span>#ENEM2027</span>
-              </div>
-            </div>
-          </article>
-        </aside>
-      </div>
-    </div>
-
-    <article class="pf-block pf-posters-card" id="postersShowcaseCard">
-      <div class="pf-head">
-        <div>
-          <div class="eyebrow">PÔSTERES · FOTOS E ÁUDIOS</div>
-          <h3>Pôsteres de Hobbies &amp; Interesses</h3>
+            </article>
+          </aside>
         </div>
-        <button type="button" class="button-outline" id="togglePosterManagerBtn">＋ Criar / Editar pôsteres</button>
       </div>
 
-      <div class="posters-grid" id="postersGrid"></div>
-
-      <div class="poster-manager-drawer" id="posterManagerDrawer" hidden>
-        <div class="panel-divider"></div>
-        <div class="form-grid">
-          <label>
-            Nome do pôster / música
-            <input type="text" id="posterTitle" placeholder="Ex.: Ado music / Treino">
-          </label>
-          <label>
-            Descrição
-            <input type="text" id="posterCaption" placeholder="Ex.: USSEEWA / Descrição do momento">
-          </label>
-          <label>
-            Foto do pôster
-            <input type="file" id="posterImageInput" accept="image/*">
-          </label>
-          <label>
-            Música / Áudio (MP3)
-            <input type="file" id="posterAudioInput" accept="audio/*">
-          </label>
+      <article class="pf-block pf-posters-card" id="postersShowcaseCard">
+        <div class="pf-head">
+          <div>
+            <div class="eyebrow">PÔSTERES · FOTOS E ÁUDIOS</div>
+            <h3>Pôsteres de Hobbies &amp; Interesses</h3>
+          </div>
+          <button type="button" class="button-outline" id="togglePosterManagerBtn">＋ Adicionar / Editar</button>
         </div>
-        <div class="modal-actions">
-          <button type="button" class="button-outline" id="addPhotoPosterBtn">＋ Pôster Foto</button>
-          <button type="button" class="button-primary" id="addAudioPosterBtn">♫ Pôster Áudio (Imagem + Som)</button>
-        </div>
-        <div class="posters-grid" id="postersSettingsGrid"></div>
-      </div>
-    </article>
+        <div class="posters-grid" id="postersGrid"></div>
+      </article>
     </section>
 
-    <!-- ABA 6: CONFIGURAÇÕES -->
     <section class="view" id="settings">
       <div class="view-intro"><div><div class="eyebrow">PREFERÊNCIAS</div><h2>Configurações</h2><p>Personalize as datas do seu planejamento e gerencie seus dados.</p></div></div>
       <div class="settings-grid">
@@ -500,25 +445,12 @@
     </div>
 
     <div class="form-grid">
-      <label>
-        Nome
-        <input type="text" id="profileName">
-      </label>
-      <label>
-        Objetivo / Curso
-        <input type="text" id="profileGoal">
-      </label>
-      <label class="full-field">
-        Instituição
-        <input type="text" id="profileInstitution">
-      </label>
-      <label class="full-field">
-        Sobre você
-        <textarea id="profileBio" rows="3"></textarea>
-      </label>
+      <label>Nome<input type="text" id="profileName"></label>
+      <label>Objetivo / Curso<input type="text" id="profileGoal"></label>
+      <label class="full-field">Instituição<input type="text" id="profileInstitution"></label>
+      <label class="full-field">Sobre você<textarea id="profileBio" rows="3"></textarea></label>
     </div>
 
-    <!-- AQUI -->
     <div class="panel-divider"></div>
     <div class="profile-customizer-grid">
       <label>
@@ -533,6 +465,54 @@
       <button type="button" class="button-quiet" id="cancelProfileEditModal">Cancelar</button>
       <button type="button" class="button-primary" id="saveProfile">Salvar perfil</button>
     </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="posterManagerBackdrop" hidden>
+  <div class="modal poster-manager-modal" role="dialog" aria-modal="true" aria-labelledby="posterManagerTitle">
+    <div class="modal-header">
+      <div>
+        <div class="eyebrow">PÔSTERES · HOBBIES E MÚSICAS</div>
+        <h3 id="posterManagerTitle">Gerenciar pôsteres</h3>
+      </div>
+      <button type="button" class="icon-button" id="closePosterManagerBtn" aria-label="Fechar">✕</button>
+    </div>
+
+    <div class="form-grid">
+      <label>
+        Nome do pôster / música
+        <input type="text" id="posterTitle" placeholder="Ex.: Ado music / Treino">
+      </label>
+      <label>
+        Descrição
+        <input type="text" id="posterCaption" placeholder="Ex.: USSEEWA / Descrição do momento">
+      </label>
+      <div class="field-group">
+        <span>Foto do pôster</span>
+        <label class="poster-file-picker">
+          <span>🖼 Escolher foto</span>
+          <input type="file" id="posterImageInput" accept="image/*" hidden>
+          <small id="posterImageName">Nenhum arquivo</small>
+        </label>
+      </div>
+      <div class="field-group">
+        <span>Música / Áudio (MP3)</span>
+        <label class="poster-file-picker">
+          <span>♫ Escolher áudio</span>
+          <input type="file" id="posterAudioInput" accept="audio/*" hidden>
+          <small id="posterAudioName">Nenhum arquivo</small>
+        </label>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="button-outline" id="addPhotoPosterBtn">＋ Pôster Foto</button>
+      <button type="button" class="button-primary" id="addAudioPosterBtn">♫ Pôster Áudio</button>
+    </div>
+
+    <div class="panel-divider"></div>
+    <div class="eyebrow">PÔSTERES SALVOS</div>
+    <div class="posters-grid poster-manager-grid" id="postersSettingsGrid"></div>
   </div>
 </div>
 

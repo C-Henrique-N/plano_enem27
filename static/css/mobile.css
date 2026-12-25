@@ -10,7 +10,6 @@
   --mobile-accent-bright: #ff2a55;
 }
 
-/* Elementos exclusivos do drawer (ocultos no desktop) */
 .mobile-menu-btn,
 .mobile-drawer-backdrop,
 .sidebar-top-mobile,
@@ -29,7 +28,6 @@
     order: -1;
   }
 
-  /* Deixa o fundo de foto mais presente no topo sem estragar a leitura */
   #profile .pf-stage.has-cover::before {
     height: 520px;
     background:
@@ -42,10 +40,7 @@
     background: rgba(18, 9, 13, 0.72);
     backdrop-filter: blur(10px);
   }
-}
-  /* =========================================================
-     DRAWER LATERAL MOBILE (estilo referencia)
-  ========================================================= */
+
   .mobile-menu-btn {
     display: inline-grid;
     place-items: center;
@@ -146,7 +141,6 @@
     background: linear-gradient(180deg, rgba(14, 7, 11, 0.92), var(--mobile-bg) 45%);
   }
 
-  /* Oculta a barra inferior para não duplicar com o drawer */
   .mobile-nav {
     display: none;
   }
@@ -161,7 +155,6 @@
     box-shadow: 0 0 16px rgba(255, 42, 85, 0.32);
   }
 
-  /* AREA PRINCIPAL E TOPBAR */
   .main-area {
     padding: 14px 14px calc(28px + env(safe-area-inset-bottom, 0px));
   }
@@ -194,7 +187,6 @@
     border-color: var(--mobile-line);
   }
 
-  /* BANNER DE BOAS-VINDAS */
   .welcome-banner {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
@@ -233,7 +225,6 @@
     color: var(--mobile-accent-bright);
   }
 
-  /* SECOES, GRIDS E CARDS */
   .section-title-row,
   .view-intro {
     flex-direction: column;
@@ -272,7 +263,6 @@
     font-size: 26px;
   }
 
-  /* PROGRESSO E ANEL */
   .overall-progress {
     flex-direction: column;
     align-items: center;
@@ -289,7 +279,6 @@
     stroke: var(--mobile-accent-bright);
   }
 
-  /* CRONOGRAMA */
   .cycle-toolbar,
   .weekly-close {
     flex-direction: column;
@@ -329,91 +318,11 @@
     gap: 6px;
   }
 
-  /* PERFIL / VITRINE */
-  .pk-banner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-    padding: 18px 16px;
-    border-color: var(--mobile-line-strong);
-    background: linear-gradient(135deg, rgba(255, 42, 85, 0.34) 0%, #1d0e14 58%, #12090d 100%);
-  }
-
-  .pk-banner-left {
-    width: 100%;
-    gap: 12px;
-  }
-
-  .pk-avatar {
-    width: 64px !important;
-    height: 64px !important;
-    font-size: 20px !important;
-    border-color: var(--mobile-accent-bright) !important;
-    box-shadow: 0 0 18px rgba(255, 42, 85, 0.35);
-  }
-
-  .pk-avatar-badge,
-  .pk-verified,
-  .upload-avatar {
-    background: var(--mobile-accent-bright);
-    color: #fff;
-  }
-
-  .pk-edit-banner-btn {
-    width: 100%;
-    justify-content: center;
-    border-color: var(--mobile-line-strong);
-  }
-
-  .pk-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  .pk-card {
-    padding: 16px;
-  }
-
-  .pk-stats-row,
-  .pk-achievements-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .pk-stats-row .pk-stat-tile:nth-child(1) {
-    background: linear-gradient(145deg, rgba(88, 28, 135, 0.42), rgba(20, 10, 14, 0.92));
-  }
-  .pk-stats-row .pk-stat-tile:nth-child(2) {
-    background: linear-gradient(145deg, rgba(20, 83, 45, 0.38), rgba(20, 10, 14, 0.92));
-  }
-  .pk-stats-row .pk-stat-tile:nth-child(3) {
-    background: linear-gradient(145deg, rgba(153, 27, 27, 0.44), rgba(20, 10, 14, 0.92));
-  }
-  .pk-stats-row .pk-stat-tile:nth-child(4) {
-    background: linear-gradient(145deg, rgba(120, 53, 15, 0.42), rgba(20, 10, 14, 0.92));
-  }
-
-  .achievement-card.unlocked {
-    border-color: var(--mobile-line-strong);
-    background: rgba(255, 42, 85, 0.16);
-  }
-
-  .pk-tags span {
-    background: rgba(255, 42, 85, 0.16);
-    border-color: var(--mobile-line-strong);
-    color: #ff9cb0;
-  }
-
-  .pk-prefs-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .posters-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
-  /* FORMULARIOS E TABELAS */
   .form-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -424,39 +333,17 @@
     white-space: nowrap;
   }
 
-  /* MODAIS, TOAST E FOOTER */
   .modal-backdrop {
     align-items: flex-end;
     padding: 0;
   }
 
-  .modal,
-  .profile-custom-modal {
+  .modal {
     width: 100%;
     max-height: 92dvh;
     border-radius: 18px 18px 0 0;
     padding: 18px 16px calc(20px + env(safe-area-inset-bottom, 0px));
     background: linear-gradient(180deg, #1b0d13 0%, #10080c 100%);
-    border-color: var(--mobile-line-strong);
-  }
-
-  .profile-modal-tabs {
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .profile-modal-tabs::-webkit-scrollbar {
-    display: none;
-  }
-
-  .pm-tab {
-    flex: 0 0 auto;
-    padding: 0 14px;
-    white-space: nowrap;
-  }
-
-  .pm-tab.active {
-    background: rgba(255, 42, 85, 0.22);
     border-color: var(--mobile-line-strong);
   }
 
@@ -501,5 +388,48 @@
 
   .today-pill {
     display: none;
+  }
+}
+
+@media (min-width: 981px) {
+  body.mobile-drawer-open {
+    overflow: auto;
+  }
+
+  .mobile-menu-btn,
+  .mobile-drawer-backdrop,
+  .sidebar-top-mobile,
+  .mobile-drawer-close,
+  .mobile-brand,
+  .mobile-nav {
+    display: none !important;
+  }
+
+  .app-shell {
+    display: grid !important;
+    grid-template-columns: 264px minmax(0, 1fr) !important;
+    width: 100%;
+    min-height: 100vh;
+  }
+
+  .app-shell .sidebar {
+    position: sticky !important;
+    top: 0;
+    left: auto;
+    bottom: auto;
+    width: 264px !important;
+    max-width: 264px !important;
+    height: 100vh !important;
+    transform: none !important;
+    box-shadow: none !important;
+    z-index: 20;
+    display: flex !important;
+  }
+
+  .main-area {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    padding: 24px 28px 48px !important;
   }
 }

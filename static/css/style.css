@@ -34,7 +34,6 @@ html, body {
 
 a { color: inherit; }
 
-/* SHELL E SIDEBAR */
 .app-shell {
   display: grid;
   grid-template-columns: 264px minmax(0, 1fr);
@@ -189,7 +188,6 @@ a { color: inherit; }
   display: inline-block;
 }
 
-/* AREA PRINCIPAL E TOPBAR */
 .main-area {
   min-width: 0;
   padding: 24px 28px 48px;
@@ -240,7 +238,6 @@ a { color: inherit; }
 .view { display: none; }
 .view.active { display: block; }
 
-/* BANNER DE BOAS-VINDAS */
 .welcome-banner {
   position: relative;
   display: grid;
@@ -323,7 +320,6 @@ a { color: inherit; }
 
 .banner-orb { display: none; }
 
-/* SECOES E GRIDS */
 .section-title-row, .view-intro {
   display: flex;
   align-items: flex-end;
@@ -389,7 +385,6 @@ a { color: inherit; }
   color: var(--accent-bright);
 }
 
-/* PROGRESSO E ANEL SVG */
 .overall-progress { display: flex; align-items: center; gap: 22px; }
 .ring-wrap { position: relative; width: 136px; height: 136px; flex-shrink: 0; }
 .progress-ring { width: 100%; height: 100%; transform: rotate(-90deg); }
@@ -421,7 +416,6 @@ a { color: inherit; }
 .focus-info small { color: var(--muted); font-size: 11px; }
 .focus-status { font-size: 11px; color: var(--text-soft); }
 
-/* ADMISSOES */
 .lock-badge { font-size: 10px; padding: 4px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); color: var(--muted); }
 .admission-card.approved { border-color: rgba(114, 223, 173, 0.5); }
 .admission-date { display: flex; justify-content: space-between; margin: 14px 0; font-size: 12px; color: var(--text-soft); }
@@ -429,7 +423,6 @@ a { color: inherit; }
 .admission-feedback { margin-top: 10px; font-size: 12px; color: var(--accent-bright); }
 .muted-note { color: var(--muted); font-size: 12px; margin-top: 14px; }
 
-/* CRONOGRAMA */
 .cycle-toolbar, .weekly-close { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
 .week-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
 .week-tabs button {
@@ -481,7 +474,6 @@ a { color: inherit; }
 .schedule-side-stat strong { font-size: 24px; color: var(--accent-bright); }
 .chemistry-note { display: flex; gap: 10px; margin-top: 14px; font-size: 12px; color: var(--text-soft); }
 
-/* BOTOES E FORMULARIOS */
 .button-primary, .button-quiet, .button-outline, .button-danger, .panel-action, .text-button, .import-label {
   display: inline-flex;
   align-items: center;
@@ -517,7 +509,6 @@ input, select, textarea {
 }
 input::placeholder, textarea::placeholder { color: var(--muted); }
 
-/* TABELAS E GRAFICOS */
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #0f070a; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 13px; text-align: left; border-bottom: 1px solid var(--line); font-size: 12px; }
@@ -543,7 +534,6 @@ th { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: v
 }
 .completion-ring strong { position: relative; font-size: 15px; }
 
-/* PERFIL PERSONALIZAVEL, CONQUISTAS E POSTERES */
 .profile-showcase {
   position: relative;
   border-radius: 18px;
@@ -684,7 +674,6 @@ th { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: v
 
 .danger-zone { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
 
-/* MODAIS, TOAST E FOOTER */
 .modal-backdrop[hidden] { display: none; }
 .modal-backdrop {
   position: fixed;
@@ -751,31 +740,6 @@ th { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: v
   .main-area { padding-bottom: 84px; }
 }
 
-.profile-bio-view {
-  max-width: 60ch;
-  margin: 10px auto 0;
-  font-size: 13px;
-  color: var(--text-soft);
-  line-height: 1.6;
-}
-.profile-music-strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 18px;
-  padding: 12px 16px;
-  border-radius: 12px;
-  background: rgba(9, 5, 7, 0.55);
-  border: 1px solid var(--line);
-}
-.profile-music-strip audio { height: 34px; max-width: 320px; width: 100%; }
-.profile-editor-drawer { margin-top: 18px; }
-
-/* =========================================================
-   PERFIL (.pf-*) — BANNER AMPLIO + CONQUISTAS ESTILO REFERÊNCIA
-========================================================= */
 #profile .pf-stage {
   position: relative;
   display: grid;
@@ -787,7 +751,6 @@ th { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: v
   box-shadow: none;
 }
 
-/* Camada do banner que vaza para o topo da área principal */
 #profile .pf-stage::before {
   content: "";
   position: fixed;
@@ -810,10 +773,7 @@ th { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: v
   filter: saturate(1.14) contrast(1.06);
 }
 
-#profile .pf-stage > * {
-  position: relative;
-  z-index: 1;
-}
+#profile .pf-stage > * { position: relative; z-index: 1; }
 
 #profile .pf-cover-actions {
   display: flex;
@@ -919,7 +879,6 @@ th { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: v
 #profile .pf-stat--streak { background: linear-gradient(155deg, rgba(153, 27, 27, 0.54), rgba(18, 10, 15, 0.9)); }
 #profile .pf-stat--tasks { background: linear-gradient(155deg, rgba(120, 53, 15, 0.52), rgba(18, 10, 15, 0.9)); }
 
-/* Conquistas com medalha no topo */
 #profile .pf-achievements {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -945,11 +904,6 @@ th { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: v
   opacity: 1;
   border-color: rgba(255, 255, 255, 0.16);
   background: linear-gradient(180deg, rgba(34, 15, 23, 0.92), rgba(15, 8, 12, 0.92));
-}
-
-#profile .pf-badge-card:hover {
-  transform: translateY(-2px);
-  opacity: 1;
 }
 
 #profile .pf-badge-medal {
@@ -1111,21 +1065,90 @@ body.has-site-bg {
   word-break: break-all;
 }
 
-.poster-manager-drawer[hidden] { display: none; }
-
-body.has-site-bg {
-  background-image:
-    linear-gradient(180deg, rgba(9, 5, 7, 0.72) 0%, rgba(9, 5, 7, 0.88) 100%),
-    var(--site-bg-cover);
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
+/* Card/modal de gerenciamento de pôsteres */
+.poster-manager-modal {
+  width: min(760px, 100%);
 }
 
-.poster-inline-input { min-height: 36px; padding: 7px 10px; font-size: 12px; }
-.poster-action-btn {
-  display: flex; align-items: center; justify-content: center; min-height: 34px;
-  padding: 6px 10px; border-radius: 9px; border: 1px solid var(--line-strong);
-  background: var(--surface-raised); color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer;
+.poster-file-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 42px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--line-strong);
+  background: #180e13;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
 }
-.poster-audio-name { font-size: 10px; color: var(--muted); word-break: break-all; }
+
+.poster-file-picker small {
+  color: var(--muted);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 150px;
+}
+
+/* Player customizado (sem bloco branco nativo) */
+.poster-player {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 7px 9px;
+  border-radius: 11px;
+  background: rgba(9, 5, 7, 0.72);
+  border: 1px solid var(--line-strong);
+}
+
+.poster-play-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 0;
+  background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.poster-seek {
+  width: 100%;
+  min-height: 0;
+  height: 4px;
+  padding: 0;
+  border: 0;
+  accent-color: var(--accent-bright);
+  cursor: pointer;
+}
+
+.poster-time {
+  font-size: 10px;
+  color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.poster-manager-grid {
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+}
+
+.field-group {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.field-group > span {
+  font-weight: 600;
+}
